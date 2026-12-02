@@ -14,9 +14,10 @@ public class Hardware {
     public DcMotor lf; // cm1
     public DcMotor rb; // cm2
     public DcMotor lb; // cm3
-    public DcMotorEx shoot; // em0
-    public DcMotorEx stopper; // em1
-    public DcMotor it; // em2
+    public DcMotorEx rs; // em0
+    public DcMotorEx ls; // em1
+    public DcMotorEx stopper; // em2
+    public DcMotor it; // em3
     // this will be used for any pandas dataframes
     public VoltageSensor voltageSensor;
 
@@ -54,11 +55,17 @@ public class Hardware {
         lb.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         lb.setPower(0);
 
-        shoot = hwMap.get(DcMotorEx.class, "shoot");
-        shoot.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shoot.setDirection(DcMotorSimple.Direction.REVERSE);
-        shoot.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shoot.setPower(0);
+        rs = hwMap.get(DcMotorEx.class, "rs");
+        rs.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rs.setDirection(DcMotorSimple.Direction.REVERSE);
+        rs.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rs.setPower(0);
+
+        ls = hwMap.get(DcMotorEx.class, "ls");
+        ls.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        ls.setDirection(DcMotorSimple.Direction.REVERSE);
+        ls.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        ls.setPower(0);
 
         stopper = hwMap.get(DcMotorEx.class, "stopper");
         stopper.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

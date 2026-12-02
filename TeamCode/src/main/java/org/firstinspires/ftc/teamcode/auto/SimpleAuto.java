@@ -18,7 +18,7 @@ public class SimpleAuto extends OpMode {
     private final Hardware robot = Hardware.getInstance();
 
     // shooting constants which are the same as TeleOp
-    private static final double TARGET_VELOCITY  = 1900;
+    private static final double TARGET_VELOCITY  = 500;
     private static final double STOPPER_VELOCITY = 250;
     private static final double READY_THRESHOLD  = 0.95;
     private static final double READY_TIME_SEC   = 0.15;
@@ -49,9 +49,11 @@ public class SimpleAuto extends OpMode {
     private Path toEnd()   { return line(rowPose, endPose).linear(rowPose, endPose); }
 
     private boolean shoot() {
-        robot.shoot.setVelocity(TARGET_VELOCITY);
+        robot.rs.setVelocity(TARGET_VELOCITY);
+        robot.ls.setVelocity(TARGET_VELOCITY);
 
-        boolean atSpeed = Math.abs(robot.shoot.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD;
+        boolean atSpeed = Math.abs(robot.rs.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD
+                       && Math.abs(robot.rs.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD;
 
         if (!flywheelReady) {
             if (atSpeed) {
@@ -70,7 +72,8 @@ public class SimpleAuto extends OpMode {
         robot.stopper.setVelocity(-STOPPER_VELOCITY);
 
         if (stateTimer.seconds() > FEED_TIME_SEC) {
-            robot.shoot.setVelocity(0);
+            robot.rs.setVelocity(0);
+            robot.ls.setVelocity(0);
             robot.it.setPower(0);
             robot.stopper.setVelocity(0);
             return true;
@@ -121,7 +124,8 @@ public class SimpleAuto extends OpMode {
                 break;
 
             case IDLE:
-                robot.shoot.setVelocity(0);
+                robot.rs.setVelocity(0);
+                robot.ls.setVelocity(0);
                 robot.it.setPower(0);
                 robot.stopper.setVelocity(0);
                 break;
@@ -148,7 +152,8 @@ public class SimpleAuto extends OpMode {
         stateUpdate();
         telemetry.addData("State", state);
         telemetry.addData("Follower mode", follower.mode());
-        telemetry.addData("Shooter vel", String.format("%.0f", robot.shoot.getVelocity()));
+        telemetry.addData("Right Shooter Velocity (RPM)", String.format("%.0f", robot.rs.getVelocity()));
+        telemetry.addData("Left Shooter Velocity (RPM)", String.format("%.0f", robot.ls.getVelocity()));
         telemetry.addData("X", String.format("%.1f", follower.pose().x()));
         telemetry.addData("Y", String.format("%.1f", follower.pose().y()));
         telemetry.addData("Heading", String.format("%.1f", Math.toDegrees(follower.pose().heading())));

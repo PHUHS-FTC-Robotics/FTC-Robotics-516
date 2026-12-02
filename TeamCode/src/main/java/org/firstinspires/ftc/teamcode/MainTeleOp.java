@@ -13,7 +13,7 @@ public class MainTeleOp extends LinearOpMode {
     int MS_TRANSMISSION_INTERVAL = 100;
     // other constants for shooting and intake
     // currently even numbered balls shoot consistently only, continue tuning
-    private static final double TARGET_VELOCITY = 1900;
+    private static final double TARGET_VELOCITY = 500;
     private static final double STOPPER_VELOCITY = 250;
     private static final double READY_THRESHOLD = 0.95;
     private static final long READY_TIME_MS = 200;
@@ -57,7 +57,8 @@ public class MainTeleOp extends LinearOpMode {
             double currentRb = robot.rb.getPower();
             double currentLb = robot.lb.getPower();
             // the following will be in velocity due to being DcMotorEx
-            double currentShoot = robot.shoot.getVelocity();
+            double currentRs = robot.rs.getVelocity();
+            double currentLs = robot.ls.getVelocity();
             double currentStopper = robot.stopper.getVelocity();
             // use simple setPower for intake motor, no need for encoders
             double currentIt = robot.it.getPower();
@@ -70,7 +71,8 @@ public class MainTeleOp extends LinearOpMode {
                         currentLf,
                         currentRb,
                         currentLb,
-                        currentShoot,
+                        currentRs,
+                        currentLs,
                         currentStopper,
                         currentIt,
                         currentVoltage
@@ -95,8 +97,12 @@ public class MainTeleOp extends LinearOpMode {
                     currentLb
             );
             telemetry.addData(
-                    "Shooter motor",
-                    currentShoot
+                    "Right Shooter (RPM)",
+                    currentRs
+            );
+            telemetry.addData(
+                    "Left Shooter (RPM)",
+                    currentLs
             );
             telemetry.addData(
                     "Stopper motor",
@@ -153,7 +159,8 @@ public class MainTeleOp extends LinearOpMode {
         boolean intakeActive = gamepad1.left_bumper || gamepad1.right_bumper || gamepad1.dpad_up || gamepad1.dpad_down;
 
         if (!shooting) {
-            robot.shoot.setVelocity(0);
+            robot.rs.setVelocity(0);
+            robot.ls.setVelocity(0);
             if (!intakeActive) {
                 robot.it.setPower(0);
                 robot.stopper.setPower(0);
@@ -162,8 +169,10 @@ public class MainTeleOp extends LinearOpMode {
             flywheelReady = false;
             return;
         }
-        robot.shoot.setVelocity(TARGET_VELOCITY);
-        boolean atSpeed = Math.abs(robot.shoot.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD;
+        robot.rs.setVelocity(TARGET_VELOCITY);
+        robot.ls.setVelocity(TARGET_VELOCITY);
+        boolean atSpeed = Math.abs(robot.rs.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD
+                       && Math.abs(robot.ls.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD;
         if (!flywheelReady) {
             if (atSpeed) {
                 if (readyStartTime == 0) readyStartTime = System.currentTimeMillis();
