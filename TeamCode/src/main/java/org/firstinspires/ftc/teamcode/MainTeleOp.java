@@ -13,7 +13,7 @@ public class MainTeleOp extends LinearOpMode {
     int MS_TRANSMISSION_INTERVAL = 100;
     // other constants for shooting and intake
     // currently even numbered balls shoot consistently only, continue tuning
-    private static final double TARGET_VELOCITY = 500;
+    private static final double TARGET_VELOCITY = 1500;
     private static final double STOPPER_VELOCITY = 250;
     private static final double READY_THRESHOLD = 0.95;
     private static final long READY_TIME_MS = 200;
@@ -169,7 +169,8 @@ public class MainTeleOp extends LinearOpMode {
             flywheelReady = false;
             return;
         }
-        robot.rs.setVelocity(TARGET_VELOCITY);
+        // temporary change
+        robot.rs.setVelocity(-TARGET_VELOCITY);
         robot.ls.setVelocity(TARGET_VELOCITY);
         boolean atSpeed = Math.abs(robot.rs.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD
                        && Math.abs(robot.ls.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD;

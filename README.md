@@ -3,6 +3,7 @@
 
 ## Todo list
 
+- [ ] Configure FTC dashboard so you don't have to recompile every single time you make changes
 - [ ] Refactor telemetry collection into a reusable `DataLogger` class
 - [ ] Separate continuous telemetry data from individual shot-event data
 - [ ] Add timestamps, run IDs, and shot IDs to the data structures

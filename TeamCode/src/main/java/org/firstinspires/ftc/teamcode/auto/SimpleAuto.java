@@ -18,7 +18,7 @@ public class SimpleAuto extends OpMode {
     private final Hardware robot = Hardware.getInstance();
 
     // shooting constants which are the same as TeleOp
-    private static final double TARGET_VELOCITY  = 500;
+    private static final double TARGET_VELOCITY  = 1500;
     private static final double STOPPER_VELOCITY = 250;
     private static final double READY_THRESHOLD  = 0.95;
     private static final double READY_TIME_SEC   = 0.15;
@@ -49,7 +49,7 @@ public class SimpleAuto extends OpMode {
     private Path toEnd()   { return line(rowPose, endPose).linear(rowPose, endPose); }
 
     private boolean shoot() {
-        robot.rs.setVelocity(TARGET_VELOCITY);
+        robot.rs.setVelocity(-TARGET_VELOCITY);
         robot.ls.setVelocity(TARGET_VELOCITY);
 
         boolean atSpeed = Math.abs(robot.rs.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD
