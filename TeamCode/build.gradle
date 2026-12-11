@@ -15,17 +15,20 @@ buildscript {
     repositories {
         mavenCentral()
         google()
-        maven { url "https://repo.dairy.foundation/releases" }
+        maven { url = 'https://maven.brott.dev/' }
+        maven { url = 'https://www.matthewo.tech/maven' }
+        maven { url = 'https://repo.dairy.foundation/releases/' }
+        maven { url = 'https://mymaven.bylazar.com/releases' }
     }
     dependencies {
-        classpath "dev.frozenmilk:Load:0.3.2"
+        classpath 'org.team11260:fast-load-plugin:0.1.2'
     }
 }
 
 apply plugin: 'com.android.application'
 apply from: '../build.common.gradle'
 apply from: '../build.dependencies.gradle'
-apply plugin: 'dev.frozenmilk.sinister.sloth.load'
+apply plugin: 'org.team11260.fast-load-plugin'
 
 android {
     namespace = 'org.firstinspires.ftc.teamcode'
@@ -39,11 +42,13 @@ android {
 }
 
 repositories {
-    maven { url = "https://repo.dairy.foundation/releases" }
+    maven {
+        url = 'https://www.matthewo.tech/maven/'
+    }
 }
 
 dependencies {
     implementation project(':FtcRobotController')
-    implementation("dev.frozenmilk.sinister:Sloth:0.3.2")
-    implementation("com.acmerobotics.slothboard:dashboard:0.3.2+0.6.0")
+    implementation 'com.google.firebase:firebase-crashlytics-buildtools:3.0.8'
+    implementation 'org.team11260:fast-load:0.1.2'
 }

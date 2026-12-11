@@ -10,13 +10,9 @@ public class MainTeleOp extends LinearOpMode {
     Hardware robot = Hardware.getInstance();
 
     // Telemetry sampling interval
-    int MS_TRANSMISSION_INTERVAL = 100;
+    int MS_TRANSMISSION_INTERVAL = 50;
     // other constants for shooting and intake
-    // currently even numbered balls shoot consistently only, continue tuning
-    private static final double TARGET_VELOCITY = 1500;
-    private static final double STOPPER_VELOCITY = 250;
-    private static final double READY_THRESHOLD = 0.95;
-    private static final long READY_TIME_MS = 200;
+
     private long readyStartTime = 0;
     private boolean flywheelReady = false;
 
@@ -121,6 +117,10 @@ public class MainTeleOp extends LinearOpMode {
                     "Samples",
                     telemetryData.getSampleCount()
             );
+            telemetry.addLine("------------------------------");
+            telemetry.addLine("Live Data: ");
+            telemetry.addData("Target Velocity (Live)", MatchConstants.TARGET_VELOCITY);
+            telemetry.addData("Target Stopper Velocity (Live)", MatchConstants.STOPPER_VELOCITY);
             telemetry.update();
         }
         // Export data when OpMode ends
@@ -170,14 +170,14 @@ public class MainTeleOp extends LinearOpMode {
             return;
         }
         // temporary change
-        robot.rs.setVelocity(-TARGET_VELOCITY);
-        robot.ls.setVelocity(TARGET_VELOCITY);
-        boolean atSpeed = Math.abs(robot.rs.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD
-                       && Math.abs(robot.ls.getVelocity()) > TARGET_VELOCITY * READY_THRESHOLD;
+        robot.rs.setVelocity(-MatchConstants.TARGET_VELOCITY);
+        robot.ls.setVelocity(MatchConstants.TARGET_VELOCITY);
+        boolean atSpeed = Math.abs(robot.rs.getVelocity()) > MatchConstants.TARGET_VELOCITY * MatchConstants.READY_THRESHOLD
+                       && Math.abs(robot.ls.getVelocity()) > MatchConstants.TARGET_VELOCITY * MatchConstants.READY_THRESHOLD;
         if (!flywheelReady) {
             if (atSpeed) {
                 if (readyStartTime == 0) readyStartTime = System.currentTimeMillis();
-                if (System.currentTimeMillis() - readyStartTime > READY_TIME_MS) {
+                if (System.currentTimeMillis() - readyStartTime > MatchConstants.READY_TIME_MS) {
                     flywheelReady = true;
                 }
             } else {
@@ -188,7 +188,7 @@ public class MainTeleOp extends LinearOpMode {
         if (!intakeActive) { // only control intake motor if driver isn't using it
             if (flywheelReady) {
                 robot.it.setPower(0.5);
-                robot.stopper.setVelocity(-STOPPER_VELOCITY);
+                robot.stopper.setVelocity(-MatchConstants.STOPPER_VELOCITY);
             } else {
                 robot.it.setPower(0);
                 robot.stopper.setVelocity(0);
