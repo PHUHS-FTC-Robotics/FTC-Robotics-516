@@ -3,7 +3,6 @@
 
 ## Todo list
 
-- [ ] Configure FTC dashboard so you don't have to recompile every single time you make changes
 - [ ] Refactor telemetry collection into a reusable `DataLogger` class
 - [ ] Separate continuous telemetry data from individual shot-event data
 - [ ] Add timestamps, run IDs, and shot IDs to the data structures
@@ -39,6 +38,7 @@
 - [x] Get basic telemetry stats ready (wheel powers, battery voltage)
 - [x] Pedro Pathing dependencies installed
 - [x] Basic Java -> ArrayList -> CSV in `data` folder -> shown in notebook
+- [x] Configure FTC dashboard so you don't have to recompile every single time you make changes
 
 **Note:** We can test the data logger with the current robot, but we should wait until the new robot is built and its measurements are finalized before collecting data for the actual regression experiments.
 
@@ -131,15 +131,9 @@ An intuition-based approach might be:
 
 > The shooter seems slow, so let's increase its power.
 
-That might work, but we don't actually know whether shooter velocity is the problem. Maybe battery voltage is dropping, the ball feeder is inconsistent, or the shooter hasn't reached its target velocity before a shot.
+That might work, but we don't actually know whether shooter velocity is the problem. Maybe battery voltage is dropping, the ball feeder is inconsistent, or the shooter hasn't reached its target velocity before a shot. A data-driven approach would be to collect telemetry and investigate the problem.
 
-A data-driven approach would be to collect telemetry and investigate the problem.
-
-We could compare actual shooter velocity, target velocity, battery voltage, and shot outcomes to see which variables are associated with successful shots.
-
-This doesn't automatically tell us what causes a problem. However, it gives us evidence to develop better hypotheses and test potential solutions.
-
-The goal isn't to replace engineering intuition. It's to use data to make that intuition more informed.
+We could compare actual shooter velocity, target velocity, battery voltage, and shot outcomes to see which variables are associated with successful shots. This doesn't automatically tell us what causes a problem. However, it gives us evidence to develop better hypotheses and test potential solutions. The goal isn't to replace engineering intuition. It's to use data to make that intuition more informed.
 
 ## Why use regression and data modeling?
 
@@ -158,18 +152,11 @@ For example, we could investigate the relationship between:
 Depending on what we measure, we could use different types of regression.
 
 **Logistic regression** could estimate the probability of a shot scoring based on the measured variables. The outcome would be binary: scored or missed.
+**Linear/Polynomial Least-Squares regression** could be used if we can consistently measure something continuous, such as the landing error of a shot.
 
-**Linear regression** could be used if we can consistently measure something continuous, such as the landing error of a shot.
-
-We can also investigate whether relationships are nonlinear or whether multiple variables interact with one another.
-
-Of course, a model is only useful if it generalizes to new data. We will need to evaluate it using observations that were not used to train it, ideally from separate testing sessions.
-
-The point isn't to build a complicated model just for the sake of using machine learning. It's to determine whether modeling actually helps us understand or improve the robot.
+We can also investigate whether relationships are nonlinear or whether multiple variables interact with one another. Of course, a model is only useful if it generalizes to new data. We will need to evaluate it using observations that were not used to train it, ideally from separate testing sessions. The point isn't to build a complicated model just for the sake of using machine learning. It's to determine whether modeling actually helps us understand or improve the robot.
 
 ## What makes this project unique?
-
-The interesting part is connecting actual robotics engineering with statistical learning.
 
 Rather than working with a dataset someone else created, we are collecting measurements from a physical robot, investigating its performance, and using those results to inform future design decisions.
 
