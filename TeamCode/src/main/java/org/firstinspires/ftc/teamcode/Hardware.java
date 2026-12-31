@@ -14,8 +14,8 @@ public class Hardware {
     public DcMotor lf; // cm1
     public DcMotor rb; // cm2
     public DcMotor lb; // cm3
-    public DcMotorEx rs; // em0
-    public DcMotorEx ls; // em1
+    public DcMotorEx shooter; // em0
+    public DcMotorEx rotator; // em1
     public DcMotorEx stopper; // em2
     public DcMotor it; // em3
     // this will be used for any pandas dataframes
@@ -55,17 +55,17 @@ public class Hardware {
         lb.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         lb.setPower(0);
 
-        rs = hwMap.get(DcMotorEx.class, "rs");
-        rs.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rs.setDirection(DcMotorSimple.Direction.REVERSE);
-        rs.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        rs.setPower(0);
+        shooter = hwMap.get(DcMotorEx.class, "shooter");
+        shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        shooter.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooter.setPower(0);
 
-        ls = hwMap.get(DcMotorEx.class, "ls");
-        ls.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        ls.setDirection(DcMotorSimple.Direction.REVERSE);
-        ls.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        ls.setPower(0);
+        rotator = hwMap.get(DcMotorEx.class, "rotator");
+        rotator.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rotator.setDirection(DcMotorSimple.Direction.REVERSE);
+        rotator.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rotator.setPower(0);
 
         stopper = hwMap.get(DcMotorEx.class, "stopper");
         stopper.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

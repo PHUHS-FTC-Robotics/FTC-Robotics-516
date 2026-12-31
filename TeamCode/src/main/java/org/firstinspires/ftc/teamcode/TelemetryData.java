@@ -10,102 +10,57 @@ import java.text.SimpleDateFormat;
 
 public class TelemetryData {
 
-    // Data storage
-    private ArrayList<Double> timeLog = new ArrayList<>();
-    private ArrayList<Double> rfPowerLog = new ArrayList<>();
-    private ArrayList<Double> lfPowerLog = new ArrayList<>();
-    private ArrayList<Double> rbPowerLog = new ArrayList<>();
-    private ArrayList<Double> lbPowerLog = new ArrayList<>();
-    private ArrayList<Double> shootPowerRs = new ArrayList<>();
-    private ArrayList<Double> shootPowerLs = new ArrayList<>();
-    private ArrayList<Double> stopperPowerLog = new ArrayList<>();
-    private ArrayList<Double> itPowerLog = new ArrayList<>();
-    private ArrayList<Double> batteryLog = new ArrayList<>();
+    private final ArrayList<double[]> samples = new ArrayList<>();
 
-    // Add one telemetry sample
+    // Argument order must match the CSV header below
     public void addSample(
             double time,
             double rfPower,
             double lfPower,
             double rbPower,
             double lbPower,
-            double shootPowerRight,
-            double shootPowerLeft,
-            double stopperPower,
+            double shooterRpm,
+            double stopperVelocity,
             double itPower,
-            double batteryVoltage
+            double batteryVoltage,
+            double x,
+            double y,
+            double heading,
+            double targetDistance,
+            double redDistance,
+            double blueDistance,
+            double turretAngle,
+            double turretTarget
     ) {
-        timeLog.add(time);
-        rfPowerLog.add(rfPower);
-        lfPowerLog.add(lfPower);
-        rbPowerLog.add(rbPower);
-        lbPowerLog.add(lbPower);
-        shootPowerRs.add(shootPowerRight);
-        shootPowerLs.add(shootPowerLeft);
-        stopperPowerLog.add(stopperPower);
-        itPowerLog.add(itPower);
-        batteryLog.add(batteryVoltage);
+        samples.add(new double[] {
+                time, rfPower, lfPower, rbPower, lbPower, shooterRpm, stopperVelocity, itPower, batteryVoltage, x, y, heading, targetDistance, redDistance, blueDistance, turretAngle, turretTarget
+        });
     }
 
-    // Number of samples currently stored
     public int getSampleCount() {
-        return timeLog.size();
+        return samples.size();
     }
 
-    // Export all stored data to CSV
     public void exportToCsv() {
-
         File directory = new File("/sdcard/FIRST/data");
-        String dataPurpose = "telemetry_";
+        if (!directory.exists()) directory.mkdirs();
 
-        if (!directory.exists()) {
-            directory.mkdirs();
-        }
-
-        Date currentDate = new Date();
-        SimpleDateFormat formatter =
-                new SimpleDateFormat("yyyyMMdd_HHmmss");
-
-        String timestamp = formatter.format(currentDate);
-
-        File file = new File(
-                directory,
-                "data_" + dataPurpose + timestamp + ".csv"
-        );
+        String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        File file = new File(directory, "data_telemetry_" + timestamp + ".csv");
 
         try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
-
-            writer.println(
-                    "time_seconds,rf_power,lf_power,rb_power,lb_power,shoot_rs,shoot_ls,stopper_power,it_power,battery_voltage"
-            );
-
-            for (int i = 0; i < timeLog.size(); i++) {
-
-                writer.println(
-                        String.format("%.3f", timeLog.get(i)) + "," +
-                                rfPowerLog.get(i) + "," +
-                                lfPowerLog.get(i) + "," +
-                                rbPowerLog.get(i) + "," +
-                                lbPowerLog.get(i) + "," +
-                                shootPowerRs.get(i) + "," +
-                                shootPowerLs.get(i) + "," +
-                                stopperPowerLog.get(i) + "," +
-                                itPowerLog.get(i) + "," +
-                                batteryLog.get(i)
-                );
+            writer.println("time_seconds,rf_power,lf_power,rb_power,lb_power,shooter_rpm,stopper_velocity,it_power,battery_voltage,x_in,y_in,heading_deg,target_distance_in,red_distance_in,blue_distance_in,turret_deg,turret_target_deg");
+            for (double[] row : samples) {
+                StringBuilder line = new StringBuilder();
+                for (int i = 0; i < row.length; i++) {
+                    if (i > 0) line.append(',');
+                    line.append(row[i]);
+                }
+                writer.println(line);
             }
-
-            com.qualcomm.robotcore.util.RobotLog.ii(
-                    "CSV_EXPORT",
-                    "Exported: " + file.getAbsolutePath()
-            );
-
+            com.qualcomm.robotcore.util.RobotLog.ii("CSV_EXPORT", "Exported: " + file.getAbsolutePath());
         } catch (IOException e) {
-
-            com.qualcomm.robotcore.util.RobotLog.ee(
-                    "CSV_EXPORT",
-                    "Write Error: " + e.getMessage()
-            );
+            com.qualcomm.robotcore.util.RobotLog.ee("CSV_EXPORT", "Write Error: " + e.getMessage());
         }
     }
 }
